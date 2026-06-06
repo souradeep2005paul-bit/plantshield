@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant Shield Ultimate</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1920');
+      background-size: cover;
+      background-position: center;
+      overflow-x: hidden;
+      color: white;
+    }
+
+    .navbar {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(15px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 650px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      padding: 40px;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+      animation: fade 1s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .title {
+      font-size: 48px;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(45deg, #00ff99, #00ccff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #ddd;
+      margin-bottom: 35px;
+    }
+
+    .upload-box {
+      border: 2px dashed #00ffcc;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .upload-box:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.02);
+    }
+
+    .upload-icon {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.15) !important;
+      border: none;
+      color: white !important;
+      padding: 15px;
+      border-radius: 15px;
+    }
+
+    .form-control::placeholder {
+      color: #ddd;
+    }
+
+    .preview {
+      width: 100%;
+      border-radius: 20px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .glow-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      font-size: 18px;
+      font-weight: 600;
+      background: linear-gradient(45deg, #00ff99, #00ccff);
+      color: black;
+      margin-top: 20px;
+      transition: 0.4s;
+    }
+
+    .glow-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 30px #00ffcc;
+    }
+
+    .info {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #ccc;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <h3>Plant Shield Ultimate</h3>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="glass-card">
+      <h1 class="title">Plant Shield AI</h1>
+      <p class="subtitle">Search any plant or upload a leaf image 📷 to detect diseases instantly.</p>
+      <form action="/analyze" method="post" enctype="multipart/form-data">
+        <div class="upload-box" onclick="file.click()">
+          <div class="upload-icon">📷</div>
+          <h4>Upload Plant Image (Optional)</h4>
+          <p>Click here to choose image</p>
+          <input type="file" id="file" name="photo" hidden onchange="previewImage(event)">
+        </div>
+        <img id="preview" class="preview">
+        <input type="text" name="plant_type" class="form-control mt-4" placeholder="Enter Any Plant Name..." required>
+        <button class="glow-btn">🔍 Analyze Plant</button>
+      </form>
+      <p class="info">Supports 🌾 Crops • 🌹 Flowers • 🌳 Trees • 🪴 Indoor Plants</p>
+    </div>
+  </section>
+  <script>
+    function previewImage(event) {
+      let img = document.getElementById("preview");
+      img.src = URL.createObjectURL(event.target.files[0]);
+      img.style.display = "block";
+    }
+  </script>
+</body>
+
+</html>
